@@ -1,188 +1,208 @@
-# 🏡 House Price Prediction Using Machine Learning
+# 🏠 Housing Price Prediction Using Machine Learning
 
-A Machine Learning project that predicts house prices using **Linear Regression** with Python and Scikit-learn.
+A Machine Learning regression project that predicts house prices based on property characteristics, amenities, and housing features. This project explores multiple regression algorithms, feature engineering, cross-validation, hyperparameter optimization, and model explainability to build a reliable prediction pipeline.
 
-This project demonstrates an end-to-end Machine Learning workflow, starting from data loading and exploratory data analysis (EDA) to preprocessing, model training, evaluation, and visualization.
+## 📌 Project Overview
 
-## 🚀 Project Overview
+The objective of this project is to develop a Machine Learning pipeline capable of predicting housing prices using structured housing data.
 
-The objective of this project is to build a regression model that predicts house prices based on different property features.
+Instead of relying on a single algorithm, this project compares multiple regression models and evaluates how feature engineering and hyperparameter tuning influence predictive performance.
 
-The project uses a structured housing dataset containing numerical and categorical features.
+The project follows an end-to-end Machine Learning workflow, from data inspection and preprocessing to model evaluation and model persistence.
+
+## 🎯 Objectives
+
+- Analyze housing data and identify important patterns.
+- Perform data preprocessing and feature engineering.
+- Build and compare multiple regression models.
+- Evaluate models using appropriate regression metrics.
+- Apply K-Fold Cross-Validation.
+- Optimize model hyperparameters using GridSearchCV.
+- Identify important predictive features using Permutation Importance.
+- Analyze prediction errors through residual visualization.
+- Save the selected model for future predictions.
+
+## 📂 Dataset
+
+**Dataset:** Housing.csv
+
+The dataset contains housing information, including:
+
+| Feature | Description |
+|---|---|
+| area | Total property area |
+| bedrooms | Number of bedrooms |
+| bathrooms | Number of bathrooms |
+| stories | Number of floors |
+| mainroad | Main road connectivity |
+| guestroom | Guest room availability |
+| basement | Basement availability |
+| hotwaterheating | Hot water heating availability |
+| airconditioning | Air conditioning availability |
+| parking | Number of parking spaces |
+| prefarea | Preferred residential area |
+| furnishingstatus | Furnishing condition |
+| price | Target variable |
 
 **Target Variable:** `price`
 
 ## 🛠️ Technologies & Libraries
 
-- **Python** – Programming language
-- **Pandas** – Data manipulation and analysis
-- **NumPy** – Numerical computations
-- **Matplotlib** – Data visualization
-- **Seaborn** – Statistical visualization
-- **Scikit-learn** – Machine Learning and preprocessing
-
-## 📂 Project Structure
-
-```text
-housing_price_prediction/
-│
-├── data/
-│   ├── Housing.csv
-│   │
-│   └── models/
-│       └── price.py
-│
-├── README.md
-└── requirements.txt
-```
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Joblib
 
 ## ⚙️ Machine Learning Workflow
 
-### 1. Data Loading and Inspection
-- Loaded the dataset using Pandas.
-- Checked dataset dimensions and data types.
-- Identified missing values.
-- Generated statistical summaries.
+### 1. Data Inspection
+- Dataset shape and data types.
+- Missing-value analysis.
+- Duplicate detection.
+- Statistical summary.
+- Target variable inspection.
 
-### 2. Exploratory Data Analysis (EDA)
-- Analyzed numerical features.
-- Examined relationships between numerical variables.
-- Created a correlation heatmap.
+### 2. Feature Engineering
+
+Created additional features to capture relationships that may improve prediction performance.
+
+| New Feature | Description |
+|---|---|
+| area_per_bedroom | Area divided by number of bedrooms |
+| total_rooms | Combined bedrooms and bathrooms |
+| amenities_count | Total available amenities |
 
 ### 3. Data Preprocessing
 
-**Numerical Features:**
-- Missing value handling using `SimpleImputer`.
-- Feature scaling using `StandardScaler`.
+Implemented preprocessing using Scikit-learn pipelines.
 
-**Categorical Features:**
-- Missing value handling using `SimpleImputer`.
-- Categorical encoding using `OneHotEncoder`.
+**Numerical Features**
+- Median imputation.
+- StandardScaler normalization.
 
-### 4. Train-Test Splitting
+**Categorical Features**
+- Most frequent value imputation.
+- One-Hot Encoding.
+- Unknown category handling.
 
-Split the dataset into:
+Used ColumnTransformer to combine numerical and categorical preprocessing.
 
-- 80% Training Data
-- 20% Testing Data
+### 4. Model Development
 
-Used `random_state=42` to ensure reproducibility.
+Implemented and compared three regression algorithms:
 
-### 5. Model Training
+1. Linear Regression
+2. Decision Tree Regressor
+3. Random Forest Regressor
 
-Implemented **Linear Regression** using Scikit-learn.
+### 5. Model Evaluation
 
-Used:
-- `ColumnTransformer` for combining preprocessing operations.
-- `Pipeline` to integrate preprocessing and model training.
+Used the following evaluation metrics:
 
-### 6. Model Evaluation
+| Metric | Purpose |
+|---|---|
+| MAE | Measures average absolute prediction error |
+| MSE | Penalizes larger prediction errors |
+| RMSE | Measures prediction error in the target's original units |
+| R² Score | Measures the proportion of target variance explained by the model |
 
-Evaluated the model using:
+### 6. Cross-Validation
 
-| Metric | Result |
-|---|---:|
-| Mean Absolute Error (MAE) | 970,043.40 |
-| Mean Squared Error (MSE) | 1,754,318,687,330.67 |
-| Root Mean Squared Error (RMSE) | 1,324,506.96 |
-| R² Score | 0.65 |
+Implemented 5-Fold K-Fold Cross-Validation to evaluate model performance across multiple training and validation splits.
 
-**Interpretation:**
+### 7. Hyperparameter Optimization
 
-The model achieved an R² score of 0.65, meaning it explains approximately 65% of the variation in house prices on the test dataset.
+Used GridSearchCV to identify suitable hyperparameters for:
 
-These results represent the initial Linear Regression baseline.
+- Decision Tree Regressor
+- Random Forest Regressor
+
+Model selection is based on cross-validation performance rather than repeatedly selecting models using test-set results.
+
+### 8. Model Explainability
+
+Implemented Permutation Feature Importance to understand how individual input features influence model performance.
+
+### 9. Residual Analysis
+
+Visualized prediction errors to investigate:
+- Prediction bias.
+- Error distribution.
+- Patterns in residuals.
+- Potential model weaknesses.
 
 ## 📊 Visualizations
 
 The project includes:
 
-- Actual vs Predicted House Prices – compares actual prices with model predictions.
-- Correlation Heatmap – visualizes correlations between numerical features.
+- Actual vs Predicted Price Plot.
+- Residual Distribution.
+- Residuals vs Predictions.
+- Feature Correlation Heatmap.
+- Permutation Feature Importance.
+- Decision Tree Visualization.
+- Random Forest Tree Visualization.
 
-## 💻 Installation and Setup
+## 📁 Project Structure
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/ajanth1611/regression_ml.git
+```text
+Housing-Price-Prediction/
+│
+├── Housing.csv
+│
+├── housing_price_prediction.py
+│
+├── best_housing_model.pkl
+│
+├── README.md
+│
+└── requirements.txt
 ```
 
-### 2. Navigate to the project directory
+## 🚀 Installation & Execution
+
+### Step 1: Clone the Repository
 
 ```bash
-cd regression_ml
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-### 3. Create a virtual environment (recommended)
+### Step 2: Navigate to the Project Directory
 
 ```bash
-python -m venv venv
+cd Housing-Price-Prediction
 ```
 
-Activate it on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-### 4. Install dependencies
+### Step 3: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Run the project
+### Step 4: Run the Project
 
 ```bash
-python data/models/price.py
+python housing_price_prediction.py
 ```
 
-**Note:** Make sure the dataset is placed at `data/Housing.csv` and the Python script uses a project-relative dataset path.
+The pipeline will perform preprocessing, feature engineering, model tuning, cross-validation, model selection, final evaluation, and visualization.
 
-## 📦 Requirements
-
-The project dependencies are:
+The selected model will be saved as:
 
 ```text
-pandas
-numpy
-matplotlib
-seaborn
-scikit-learn
+best_housing_model.pkl
 ```
 
-## 🔮 Future Improvements
+## 📈 Experimental Analysis
 
-Planned improvements include:
+The project investigates two feature configurations:
 
-- Decision Tree Regression
-- Random Forest Regression
-- Feature Engineering
-- Hyperparameter Tuning
-- Cross-Validation
-- Model Performance Comparison
-- Model Deployment using FastAPI or Streamlit
+- **Experiment A:** Original dataset features.
+- **Experiment B:** Original features combined with engineered features.
 
-## 🎯 Learning Outcomes
+Both experiments use identical training and testing rows to ensure a fair comparison.
 
-Through this project, I gained practical experience in:
-
-- Understanding the end-to-end Machine Learning workflow.
-- Handling numerical and categorical data.
-- Building preprocessing pipelines.
-- Training regression models.
-- Evaluating model performance.
-- Visualizing predictions and feature relationships.
-
-## 👨‍💻 Author
-
-**Ajanth**
-
-GitHub: [@ajanth1611](https://github.com/ajanth1611)
-
----
-
-⭐ If you find this project useful, feel free to explore the repository!
-
-**This project is part of my continuous learning journey in Machine Learning and AI Engineering.**
+The final model is selected using cross-validation performance, followed by
